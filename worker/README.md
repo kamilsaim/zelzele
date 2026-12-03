@@ -42,8 +42,8 @@ alır ve bildirimleri komple kapatır.
 
 ## iPhone uygulaması (APNs)
 
-iOS uygulaması (Capacitor kabuğu, Mac klasörü `C:\mac\zelzele`) WKWebView'dir; orada
-service worker push yoktur. Uygulama `@capacitor/push-notifications` ile APNs jetonu alır ve
+iOS uygulaması yerel SwiftUI'dır (depo `kamilsaim/zelzele-ios-yerel`; eski Capacitor kabuğu
+Aralık 2026'da bırakıldı). Uygulama APNs jetonunu alır (`NotificationManager.swift`) ve
 `subscribe` işlemine `subscription` yerine `apns_token` gönderir. Kayıt aynı `zlzl_subs`
 tablosuna `endpoint = "apns:<jeton>"` olarak düşer (`p256dh`/`auth` boş). Böylece kurallar,
 `zlzl_sent`, `update` / `unsubscribe` / `test` hiç değişmeden çalışır; `index.ts` içindeki

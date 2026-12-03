@@ -1,0 +1,7 @@
+name = "zelzele"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "zelzele.kamilsaim.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"

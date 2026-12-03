@@ -132,10 +132,61 @@ async function fetchKoeri(): Promise<Quake[]> {
   return out;
 }
 
+/* ------------------------------------------------------------------ EMSC */
+
+async function fetchEmsc(hours: number): Promise<Quake[]> {
+  const start = new Date(Date.now() - hours * 3600_000).toISOString();
+  const url = 'https://www.seismicportal.eu/fdsnws/event/1/query' +
+    `?format=json&start=${encodeURIComponent(start)}` +
+    `&minlat=${BOUNDS.minLat}&maxlat=${BOUNDS.maxLat}` +
+    `&minlon=${BOUNDS.minLon}&maxlon=${BOUNDS.maxLon}&orderby=time&limit=250`;
+
+  const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
+  if (!res.ok) throw new Error(`EMSC HTTP ${res.status}`);
+  const data = await res.json();
+  const features = Array.isArray(data?.features) ? data.features : [];
+
+  const localizeRegion = (raw: string): string => {
+    const u = raw.toUpperCase();
+    if (u.includes('AEGEAN SEA')) return 'Ege Denizi';
+    if (u.includes('MEDITERRANEAN')) return 'Akdeniz';
+    if (u.includes('BLACK SEA')) return 'Karadeniz';
+    if (u.includes('WESTERN TURKEY')) return 'Batı Anadolu';
+    if (u.includes('EASTERN TURKEY')) return 'Doğu Anadolu';
+    if (u.includes('CENTRAL TURKEY')) return 'İç Anadolu';
+    if (u.includes('TURKEY-SYRIA')) return 'Türkiye-Suriye Sınırı';
+    if (u.includes('TURKEY-IRAN')) return 'Türkiye-İran Sınırı';
+    return raw;
+  };
+
+  const out: Quake[] = [];
+  for (const f of features) {
+    const p = f?.properties;
+    if (!p?.time || !Number.isFinite(Number(p.lat)) || !Number.isFinite(Number(p.lon)) || !Number.isFinite(Number(p.mag))) {
+      continue;
+    }
+    const place = localizeRegion(String(p.flynn_region ?? 'Türkiye'));
+    out.push({
+      id: `emsc-${p.unid ?? f.id}`,
+      time: new Date(String(p.time)).toISOString(),
+      lat: Number(p.lat),
+      lon: Number(p.lon),
+      depth: Math.abs(Number(p.depth) || 0),
+      mag: Number(p.mag),
+      magType: String(p.magtype ?? 'ML').toUpperCase(),
+      place,
+      province: normProvince(place.match(/\(([^)]+)\)\s*$/)?.[1]?.split('-').pop() ?? ''),
+      source: 'EMSC',
+    });
+  }
+  return out;
+}
+
 /* ----------------------------------------------------------- birlestirme */
 
-/** Ayni depremin iki kaynaktaki kaydini tek kayda indirger */
+/** Ayni depremin farkli kaynaklardaki kaydini tek kayda indirger */
 export function merge(lists: Quake[][]): Quake[] {
+  const rank = (s: string) => (s === 'AFAD' ? 0 : s === 'KOERI' ? 1 : 2);
   const all = lists.flat()
     .filter((q) =>
       Number.isFinite(q.lat) && Number.isFinite(q.lon) &&
@@ -145,16 +196,22 @@ export function merge(lists: Quake[][]): Quake[] {
   const kept: Quake[] = [];
   for (const q of all) {
     const t = +new Date(q.time);
-    const dup = kept.find((k) => {
+    const dupIdx = kept.findIndex((k) => {
       if (Math.abs(+new Date(k.time) - t) > 90_000) return false;
       if (Math.abs(k.mag - q.mag) > 1.0) return false;
       const dLat = (k.lat - q.lat) * 111;
       const dLon = (k.lon - q.lon) * 111 * Math.cos((q.lat * Math.PI) / 180);
       return Math.hypot(dLat, dLon) < 20;
     });
-    if (dup) {
-      if (q.place.length > dup.place.length) dup.place = q.place;
-      if (!dup.province && q.province) dup.province = q.province;
+    if (dupIdx >= 0) {
+      const dup = kept[dupIdx];
+      // Yerel Turkce kaynak (AFAD/KOERI) EMSC yerine tercih edilir
+      if (rank(q.source) < rank(dup.source)) {
+        kept[dupIdx] = q;
+      } else {
+        if (q.place.length > dup.place.length && q.source !== 'EMSC') dup.place = q.place;
+        if (!dup.province && q.province) dup.province = q.province;
+      }
       continue;
     }
     kept.push(q);
@@ -162,9 +219,9 @@ export function merge(lists: Quake[][]): Quake[] {
   return kept;
 }
 
-/** Her iki kaynagi paralel dener; en az biri tutarsa sonuc doner */
+/** Uc kaynagi (AFAD + Kandilli + EMSC) paralel dener; en az biri tutarsa sonuc doner */
 export async function fetchQuakes(hours = 3): Promise<{ quakes: Quake[]; errors: string[] }> {
-  const settled = await Promise.allSettled([fetchAfad(hours), fetchKoeri()]);
+  const settled = await Promise.allSettled([fetchAfad(hours), fetchKoeri(), fetchEmsc(hours)]);
   const lists: Quake[][] = [];
   const errors: string[] = [];
 

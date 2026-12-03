@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gizlilik Politikası — Zelzele</title>
+  <meta name="description" content="Zelzele deprem izleme uygulamasının gizlilik politikası: hesap yok, reklam ve takip yok; arka plan bildirimi için yalnızca cihaz kaydı ve kurallar tutulur.">
+  <meta name="theme-color" content="#263842">
+  <link rel="canonical" href="https://zelzele.kamilsaim.com/gizlilik/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+
+<header class="ust-serit">
+  <div class="kapsayici ust-ic">
+    <a class="marka" href="/">
+      <img src="/g/amblem.png" alt="Zelzele amblemi" width="44" height="44">
+      <div>
+        <div class="marka-ad">ZELZ<span class="vurgu">E</span>L<span class="vurgu">E</span></div>
+        <div class="marka-alt">Deprem İzleme ve Sismik Analiz Platformu</div>
+      </div>
+    </a>
+    <nav class="ust-menu" aria-label="Üst menü">
+      <a class="bag" href="/">Ana Sayfa</a>
+      <a class="bag" href="#hesap-silme">Veri Silme</a>
+      <a class="dugme-kucuk" href="mailto:saimkamil@gmail.com">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main class="belge-kapsayici">
+  <div class="belge-baslik">
+    <img src="/logo.png" alt="Zelzele logosu" width="68" height="68">
+    <div>
+      <h1>Gizlilik Politikası</h1>
+      <p>Zelzele — Deprem İzleme ve Sismik Analiz · Son güncelleme: 2 Aralık 2026</p>
+    </div>
+  </div>
+
+  <article class="belge-kart">
+    <div class="belge-ozet">
+      <p><strong>Zelzele'de kullanıcı hesabı, reklam, analitik ve üçüncü taraf takip yoktur.</strong>
+      Uygulamayı kullanmak için hiçbir kişisel bilgi vermeniz gerekmez. Sunucuya veri yalnızca
+      <em>arka plan bildirimlerini</em> açarsanız gönderilir; o da bildirimi iletmek için gereken
+      en az bilgidir ve bildirimi kapattığınızda silinir.</p>
+    </div>
+
+    <h2>1. Cihazınızda Kalan Bilgiler</h2>
+    <p>Aşağıdaki veriler yalnızca telefonunuzun veya tarayıcınızın yerel deposunda saklanır ve arka plan bildirimi kapalıyken hiçbir sunucuya gönderilmez:</p>
+    <ul>
+      <li><strong>Konumunuz (izin verdiyseniz):</strong> Depremlerin size uzaklığını cihaz içinde hesaplamak ve Acil Durum ekranında kendi isteğinizle SMS/paylaşım mesajı oluşturmak için kullanılır.</li>
+      <li><strong>Tercihleriniz:</strong> Takip ettiğiniz şehirler, büyüklük eşikleri, yarıçap ve filtre ayarları.</li>
+      <li><strong>Rastgele cihaz kimliği:</strong> Adınız, telefon numaranız veya reklam kimliğinizle hiçbir bağlantısı olmayan rastgele bir UUID.</li>
+      <li><strong>Çevrimdışı deprem önbelleği:</strong> Uygulamanın ve Widget'ın internet kesintisinde son verileri gösterebilmesi için yerel kayıt.</li>
+    </ul>
+
+    <h2>2. Arka Plan Bildirimi Açıksa Sunucuda Tutulanlar</h2>
+    <p>Uygulama kapalıyken deprem bildirimi alabilmeniz için cihazınız AB (Frankfurt) bölgesinde barındırılan Supabase bildirim sunucusuna kaydedilir. Sunucu yalnızca şu bilgileri saklar:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bilgi</th>
+          <th>Kullanım Amacı</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bildirim jetonu (iOS'ta Apple APNs jetonu; web'de Web Push adresi)</td>
+          <td>Deprem bildirimini cihazınıza ulaştırmak</td>
+        </tr>
+        <tr>
+          <td>Rastgele cihaz kimliği</td>
+          <td>Bildirim kurallarınızı yalnızca kendi cihazınızın güncelleyebilmesi</td>
+        </tr>
+        <tr>
+          <td>Bildirim kuralları (büyüklük eşiği, yarıçap, takip edilen şehirler)</td>
+          <td>Hangi depremin size bildirileceğine karar vermek</td>
+        </tr>
+        <tr>
+          <td>Yaklaşık konum (yalnızca "Yakındaki Depremler" açıksa)</td>
+          <td>Seçtiğiniz yarıçap içindeki depremleri eşleştirmek</td>
+        </tr>
+        <tr>
+          <td>Gönderilen deprem kayıtları</td>
+          <td>Aynı depremin tekrar bildirilmesini önlemek (30 gün sonra otomatik silinir)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Bu bilgiler gerçek bir kimliğe bağlanmaz; ad, e-posta veya telefon numarası toplanmaz. Veriler satılmaz, reklam veya profil oluşturma amacıyla kullanılmaz.</p>
+
+    <h2>3. Kullanılan Servisler</h2>
+    <ul>
+      <li><strong>AFAD Deprem Dairesi, Kandilli Rasathanesi (KRDAE) ve EMSC (SeismicPortal):</strong> Halka açık deprem kayıtları.</li>
+      <li><strong>Supabase (AB — Frankfurt):</strong> Canlı deprem akışı ve arka plan bildirim dağıtım sunucusu.</li>
+      <li><strong>Apple Anında Bildirim Servisi (APNs) &amp; Apple Haritalar (MapKit):</strong> iOS bildirim iletimi ve harita katmanı.</li>
+      <li><strong>GitHub Pages:</strong> Son 30 günlük arşiv verisi.</li>
+    </ul>
+
+    <h2>4. Uygulama İzinleri</h2>
+    <ul>
+      <li><strong>Konum (İsteğe bağlı):</strong> Depremlerin size uzaklığını göstermek, yakın çevre bildirimi almak ve Acil Durum ekranında yüksek doğruluklu koordinatınızı kendi seçtiğiniz kişilere SMS/mesajla paylaşabilmeniz için kullanılır.</li>
+      <li><strong>Bildirimler (İsteğe bağlı):</strong> Yalnızca arka plan deprem uyarılarını açtığınızda istenir.</li>
+      <li><strong>Kamera Flaş / Fener (İsteğe bağlı):</strong> Yalnızca Acil Durum ekranında feneri veya SOS flaşını açtığınızda cihaz flaşını kontrol etmek için kullanılır; hiçbir fotoğraf veya video çekilmez.</li>
+    </ul>
+
+    <h2 id="hesap-silme">5. Hesap ve Veri Silme</h2>
+    <p>Zelzele'de kullanıcı hesabı oluşturulmaz. Sunucuda tutulan tek kayıt, arka plan bildirimlerini açtıysanız oluşan anonim cihaz bildirim kaydıdır.</p>
+    <ul>
+      <li><strong>Uygulama içinden anında silme:</strong> <em>Ayarlar → Deprem Bildirimleri</em> anahtarını kapattığınızda cihaz kaydınız, kurallarınız ve konum koordinatınız sunucudan <strong>anında silinir</strong>.</li>
+      <li><strong>Uygulamayı kaldırdığınızda:</strong> Uygulamayı cihazdan sildiğinizde tüm yerel veriler silinir; sunucudaki APNs/Push jetonu ise bir sonraki bildirim denemesinde geçersiz yanıtı alınca otomatik olarak temizlenir.</li>
+      <li><strong>E-posta ile silme talebi:</strong> Herhangi bir veri silme talebiniz için <a href="mailto:saimkamil@gmail.com">saimkamil@gmail.com</a> adresine yazabilirsiniz; talepler en geç 30 gün içinde sonuçlandırılır.</li>
+    </ul>
+
+    <h2>6. KVKK ve GDPR Kapsamındaki Haklarınız</h2>
+    <p>6698 sayılı KVKK ve AB GDPR uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme haklarına sahipsiniz. Zelzele kişisel kimlik verisi tutmadığından tüm yerel ayarlarınızı uygulama içinden veya uygulamayı kaldırarak silebilirsiniz.</p>
+
+    <h2>7. Çocukların Gizliliği</h2>
+    <p>Zelzele, 13 yaş altındaki çocuklar dahil hiçbir kullanıcıdan bilerek kişisel veri toplamaz.</p>
+
+    <h2>8. Değişiklikler ve İletişim</h2>
+    <p>Bu gizlilik politikası güncellendiğinde değişiklikler bu sayfada yayınlanır ve yukarıdaki "Son güncelleme" tarihi yenilenir. Sorularınız için:</p>
+    <p><strong>Geliştirici:</strong> Kamil Saim · <a href="mailto:saimkamil@gmail.com">saimkamil@gmail.com</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="kapsayici alt-ic">
+    <div>© 2026 Kamil Saim · Zelzele</div>
+    <div class="alt-baglar">
+      <a href="/">Tanıtım Sayfası</a>
+      <a href="#hesap-silme">Veri &amp; Kayıt Silme</a>
+      <a href="mailto:saimkamil@gmail.com">saimkamil@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -74,9 +74,13 @@ JSON ucundan ve KOERI'nin metin listesinden son 30 günü çeker, birleştirir,
 **yalnızca** böyle kurulmuş uygulamada çalışır — bu Apple'ın şartı, aşılamıyor.
 Uygulama bunu tespit edip Ayarlar sekmesinde açıklıyor.
 
-**iPhone uygulaması (App Store'a hazırlanıyor):** Capacitor kabuğu, Mac klasörü `C:\mac\zelzele`.
-Orada service worker push olmadığı için bildirim APNs ile gelir — ayrıntı
-`worker/README.md` → "iPhone uygulaması (APNs)".
+**iPhone uygulaması:** Yerel SwiftUI uygulaması, ayrı depo `kamilsaim/zelzele-ios-yerel`
+(`E:\ksaim\claude programlar\zelzele-ios-yerel`). Capacitor kabuğu App Store'da 4.3 reddi
+alınca bırakıldı (Aralık 2026). Bildirim APNs ile gelir — ayrıntı `worker/README.md` →
+"iPhone uygulaması (APNs)". Uygulama bu depodaki `data/latest.json` arşivini de okur.
+
+**Tanıtım + gizlilik sitesi:** `zelzele-site/` (Cloudflare Workers, `zelzele.kamilsaim.com`;
+yayınlama: o klasörde `npx wrangler@4 deploy`).
 
 **Android:** Chrome'da siteyi aç → *Ana ekrana ekle* (veya Ayarlar sekmesindeki **Ekle**
 düğmesi).
